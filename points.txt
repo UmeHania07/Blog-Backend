@@ -1,0 +1,10 @@
+# Backend for Blog App
+
+This is the backend server for the Blog App built using **Node.js**, **Express**, **MongoDB**, and **JWT** for authentication.
+
+maine package.json mai type module deya h jis ki waja se main common js use nhi krahi main module packages ko import krahi hu
+
+---
+
+## 📁 Project Structure
+
