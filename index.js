@@ -26,11 +26,17 @@ app.use("/api/v1/user", userRouter);
 app.use("/api/v1/blog", blogRouter);
 app.use("/api/v1/comment", commentRouter);
 
+// ✅ Test route
+app.get("/", (req, res) => {
+  res.send("🚀 Backend is running and MongoDB is Connected!");
+});
+
 // DB connect
 connectionDB();
 
 // ✅ Yaha export karo, listen mat likho
 export default app;
+
 
 
 
