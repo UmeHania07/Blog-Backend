@@ -89,11 +89,18 @@ export const userLogin = async (req, res) => {
         // process.env.SECRET_KEY – Token ko sign karne ke liye secret key use ho rahi hai (jo .env file mein hoti hai).
         // expiresIn: '1d' – Token 1 din ke liye valid rahega.
         //Toh yeh browser ko bolta hai ke yeh cookie sirf HTTP request/response ke zariye access ho sakti hai — koi JavaScript (ya Postman) ise directly "read" nahi kar sakti.
-        return res.status(200).cookie("token", token, { maxAge: 1 * 24 * 60 * 60 * 1000, httpsOnly: true, sameSite: 'strict' }).json({
-            success: true,
-            message: `Welcome Back ${user.firstName}`,
-            user
+        return res.status(200).cookie("token", token, {
+            maxAge: 1 * 24 * 60 * 60 * 1000, // 1 day
+            httpOnly: true,                   // fixed typo
+            sameSite: 'None',                 // cross-site cookie
+            secure: true                       // required for 'None' on HTTPS
         })
+            .json({
+                success: true,
+                message: `Welcome Back ${user.firstName}`,
+                user
+            });
+
     } catch (error) {
         console.log(error.message)
         return res.status(500).json({
